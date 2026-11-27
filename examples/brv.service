@@ -1,0 +1,10 @@
+[Unit]
+Description=Verify that backups can be restored
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 -m brv run -c /etc/brv/config.json --prom-file /var/lib/node_exporter/textfile/brv.prom
+WorkingDirectory=/opt/brv
+Nice=10
+IOSchedulingClass=idle
+# A failed check exits 1 and marks the unit failed, which is what you want to see in systemctl --failed.

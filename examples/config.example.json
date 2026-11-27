@@ -1,0 +1,24 @@
+{
+  "jobs": [
+    {
+      "name": "etc-files",
+      "path": "/var/backups/etc/etc-*.tar.gz",
+      "max_age_hours": 26,
+      "min_size_bytes": 10000,
+      "max_shrink_percent": 40,
+      "checksum": "if-present",
+      "required_paths": ["etc/hosts", "etc/ssh/sshd_config"],
+      "min_files": 50
+    },
+    {
+      "name": "postgres-app",
+      "path": "/var/backups/postgres/app-*.sql.gz",
+      "max_age_hours": 26,
+      "min_size_bytes": 1000000,
+      "max_shrink_percent": 30,
+      "checksum": "required",
+      "restore_command": ["/opt/brv/examples/restore-postgres.sh"],
+      "command_timeout_seconds": 1800
+    }
+  ]
+}

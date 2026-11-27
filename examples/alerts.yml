@@ -1,0 +1,25 @@
+groups:
+  - name: backup-restore-verify
+    rules:
+      - alert: BackupRestoreCheckFailing
+        expr: brv_job_success == 0
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Backup job {{ $labels.job }} failed its restore check"
+          description: "Run `brv run -c <config>` on the host to see which check fails."
+
+      - alert: BackupRestoreNotVerifiedRecently
+        expr: time() - brv_last_success_timestamp_seconds > 129600
+        labels:
+          severity: warning
+        annotations:
+          summary: "Backup job {{ $labels.job }} has not passed a restore check for 36h"
+
+      - alert: BackupRestoreCheckNotRunning
+        expr: time() - brv_last_run_timestamp_seconds > 129600
+        labels:
+          severity: warning
+        annotations:
+          summary: "The restore check has not run on {{ $labels.instance }} for 36h"
